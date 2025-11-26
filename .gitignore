@@ -1,0 +1,64 @@
+### Maven ###
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.settings/
+
+### Spring Boot ###
+*.log
+*.tmp
+*.bak
+*.swp
+*.err
+
+### H2 / arquivos de BD local ###
+*.db
+*.h2.db
+*.mv.db
+
+### Eclipse ###
+.project
+.classpath
+.factorypath
+.settings/
+.springBeans/
+.sts4-cache/
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+### Visual Studio Code ###
+.vscode/
+.history/
+**/.classpath
+**/.factorypath
+**/.project
+**/.settings/
+
+### OS ###
+.DS_Store
+Thumbs.db
+
+### Java ###
+*.class
+hs_err_pid*
+replay_pid*
+
+### Logs ###
+logs/
+*.log
+
+/mvnw.cmd
+/mvnw
+/HELP.md
+.gitattributes

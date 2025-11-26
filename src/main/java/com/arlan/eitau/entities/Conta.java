@@ -24,6 +24,7 @@ public class Conta extends BaseEntity {
 	@Column(nullable = false)
 	private BigDecimal saldo = BigDecimal.ZERO;
 
-	@Column(nullable = false)
-	private Boolean ativa = true;
+	@Column()
+	private boolean ativa = true;
+
 }

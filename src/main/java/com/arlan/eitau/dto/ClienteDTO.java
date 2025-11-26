@@ -10,6 +10,7 @@ import lombok.Setter;
 public class ClienteDTO extends BaseDTO {
 
 	private UsuarioDTO usuario;
+	private ContaDTO conta;
 	private String nome;
 	private String email;
 	private String documento;

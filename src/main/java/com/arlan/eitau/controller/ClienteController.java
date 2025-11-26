@@ -7,6 +7,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
@@ -32,13 +33,13 @@ public class ClienteController {
 
 		model.addAttribute("clientes", clientes);
 
-		return "clientes/index";
+		return "clientes/lista";
 	}
 
-	@GetMapping("/novo")
+	@GetMapping("/cadastro")
 	public String novoForm(Model model) {
 		model.addAttribute("cliente", new ClienteDTO());
-		return "clientes/novo";
+		return "clientes/cadastro";
 	}
 
 	@PostMapping("/salvar")
@@ -55,20 +56,22 @@ public class ClienteController {
 
 		return "redirect:/clientes";
 	}
-//
-//    @GetMapping("/editar/{id}")
-//    public String editarForm(@PathVariable Long id, Model model) {
-//        Usuario usuario = usuarioRepository.findById(id)
-//                .orElseThrow(() -> new IllegalArgumentException("Usuário inválido: " + id));
-//        model.addAttribute("usuario", usuario);
-//        model.addAttribute("roles", Role.values());
-//        return "usuarios/form";
-//    }
-//
-//    @GetMapping("/remover/{id}")
-//    public String remover(@PathVariable Long id) {
-//        usuarioRepository.deleteById(id);
-//        return "redirect:/usuarios";
-//    }
+
+    @GetMapping("/editar/{id}")
+    public String editarForm(@PathVariable Long id, Model model) throws Exception {
+
+        ClienteDTO cliente = clienteService.getClienteDto(id);
+        
+        model.addAttribute("cliente", cliente);
+
+        return "clientes/cadastro";
+    }
+
+	@GetMapping("/desativar-conta/{id}")
+	public String editarConta(@PathVariable Long clienteId) {
+
+		//clienteService.inativar(id);
+		return "redirect:/clientes";
+	}
 
 }

@@ -22,7 +22,22 @@ public class AreaClienteController {
 		ClienteDTO cliente = this.clienteService.getClienteLogado();
 		model.addAttribute("cliente", cliente);
 
-		return "area-cliente/index";
+		return "area-cliente/inicio";
+	}
+
+	@GetMapping("/saque")
+	public String saque() {
+		return "area-cliente/saque";
+	}
+
+	@GetMapping("/deposito")
+	public String deposito() {
+		return "area-cliente/deposito";
+	}
+
+	@GetMapping("/transferencia")
+	public String transferencia() {
+		return "area-cliente/transferencia";
 	}
 
 }

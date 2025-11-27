@@ -1,4 +1,4 @@
-package com.arlan.eitau.config;
+package com.arlan.eitau.core.config;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -34,7 +34,7 @@ public class SecurityConfig {
         http.authorizeRequests()
         	.antMatchers("/login", "/css/**", "/js/**").permitAll()
         	.antMatchers("/usuarios/**").hasRole("ADMIN")
-        	.antMatchers("/area-cliente/**").hasAnyRole("ADMIN", "CLIENTE")
+        	.antMatchers("/area-cliente/**").hasRole("CLIENTE")
         	.anyRequest().authenticated()
         	.and()
         	.formLogin()

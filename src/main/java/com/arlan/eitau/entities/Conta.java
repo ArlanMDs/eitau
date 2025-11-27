@@ -5,7 +5,8 @@ import java.math.BigDecimal;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
+import javax.persistence.OneToOne;
+import javax.persistence.Version;
 
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -17,9 +18,12 @@ import lombok.Setter;
 @NoArgsConstructor
 public class Conta extends BaseEntity {
 
-	@ManyToOne
-	@JoinColumn(name = "id_usuario", nullable = false)
-	private Usuario usuario;
+	@Version
+	private Long version;
+
+	@OneToOne
+	@JoinColumn(name = "id_cliente", nullable = false)
+	private Cliente cliente;
 
 	@Column(nullable = false)
 	private BigDecimal saldo = BigDecimal.ZERO;

@@ -49,6 +49,23 @@
 
 	<div class="row text-center mt-5">
 
+		<!-- ALERTAS -->
+		<div th:if="${erro}"
+			class="alert alert-danger alert-dismissible fade show mt-3"
+			role="alert">
+			<i class="bi bi-x-octagon-fill"></i> <span th:text="${erro}"></span>
+			<button type="button" class="btn-close" data-bs-dismiss="alert"
+				aria-label="Close"></button>
+		</div>
+
+		<div th:if="${sucesso}"
+			class="alert alert-success alert-dismissible fade show mt-3"
+			role="alert">
+			<i class="bi bi-check-circle-fill"></i> <span th:text="${sucesso}"></span>
+			<button type="button" class="btn-close" data-bs-dismiss="alert"
+				aria-label="Close"></button>
+		</div>
+
 		<div class="col-md-4 mb-4">
 			<a th:href="@{/area-cliente/saque}"
 				class="btn btn-danger btn-lg w-100 py-4"> <i

@@ -50,7 +50,7 @@ public class ClienteMapper {
 		dto.setDocumento(cliente.getDocumento());
 		dto.setUsuario(usuarioMapper.parse(cliente.getUsuario()));
 
-		Conta conta = contaRepository.findByUsuario(cliente.getUsuario());
+		Conta conta = contaRepository.findByCliente(cliente);
 		dto.setConta(contaMapper.parse(conta));
 
 		return dto;

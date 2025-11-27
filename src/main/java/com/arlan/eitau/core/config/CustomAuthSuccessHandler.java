@@ -1,4 +1,4 @@
-package com.arlan.eitau.config;
+package com.arlan.eitau.core.config;
 
 import java.io.IOException;
 

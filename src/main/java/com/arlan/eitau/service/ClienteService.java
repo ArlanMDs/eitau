@@ -1,5 +1,7 @@
 package com.arlan.eitau.service;
 
+import java.util.List;
+
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
@@ -40,6 +42,11 @@ public class ClienteService {
 	@Autowired
 	private UsuarioMapper usuarioMapper;
 
+	public List<Cliente> pesquisar() {
+		return this.clienteRepository.findAll();
+
+	}
+
 	public void salvar(ClienteDTO dto) throws Exception {
 
 		if (dto == null)
@@ -58,16 +65,54 @@ public class ClienteService {
 		usuario = usuarioRepository.save(usuario);
 		cliente.setUsuario(usuario);
 
+		cliente = clienteRepository.save(cliente);
+
 		if (isCriacao) {
 
 			Conta conta = new Conta();
+			conta.setCliente(cliente);
 			conta = contaRepository.save(conta);
-			conta.setUsuario(usuario);
 
 		}
 
-		clienteRepository.save(cliente);
+	}
 
+	public Cliente getClienteLogado() {
+
+		Authentication autenticacao = SecurityContextHolder.getContext().getAuthentication();
+
+		if (autenticacao == null || autenticacao.getPrincipal() == null) {
+			throw new IllegalStateException("Nenhum usuário autenticado encontrado! 🚨");
+		}
+
+		Object principal = autenticacao.getPrincipal();
+
+		if (principal instanceof Usuario) {
+
+			Usuario usuario = (Usuario) principal;
+			Cliente cliente = clienteRepository.findByUsuario(usuario);
+
+			if (cliente == null) {
+				throw new IllegalStateException("Usuário autenticado não possui cliente vinculado!");
+			}
+
+			return cliente;
+		}
+
+		throw new IllegalStateException("Principal inválido ao recuperar usuário autenticado!");
+	}
+
+	public ClienteDTO getClienteLogadoDto() {
+
+		return clienteMapper.parse(getClienteLogado());
+	}
+
+	public ClienteDTO getClienteDto(Long clienteId) throws Exception {
+
+		Cliente cliente = clienteRepository.findById(clienteId)
+				.orElseThrow(() -> new IllegalArgumentException("Cliente não encontrado: " + clienteId));
+
+		return clienteMapper.parse(cliente);
 	}
 
 	private void validarCliente(Cliente cliente) {
@@ -118,36 +163,6 @@ public class ClienteService {
 		if (usuario == null || StringUtils.isBlank(usuario.getPassword()) || StringUtils.isBlank(usuario.getUsername()))
 			throw new IllegalArgumentException("Os dados do usuário não foram preenchidos corretamente");
 
-	}
-
-	public ClienteDTO getClienteLogado() {
-
-		Authentication autenticacao = SecurityContextHolder.getContext().getAuthentication();
-
-		if (autenticacao == null || autenticacao.getPrincipal() == null)
-			return null;
-
-		Object principal = autenticacao.getPrincipal();
-
-		if (principal instanceof Usuario) {
-
-			Usuario usuario = (Usuario) principal;
-			Cliente cliente = clienteRepository.findByUsuario(usuario);
-
-			if (cliente != null)
-				return clienteMapper.parse(cliente);
-
-		}
-
-		return null;
-	}
-
-	public ClienteDTO getClienteDto(Long clienteId) throws Exception {
-
-		Cliente cliente = clienteRepository.findById(clienteId)
-				.orElseThrow(() -> new IllegalArgumentException("Cliente não encontrado: " + clienteId));
-
-		return clienteMapper.parse(cliente);
 	}
 
 //	public void inativar(Long id) {
